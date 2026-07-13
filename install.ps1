@@ -1,6 +1,5 @@
 $config = Get-Content -Path $($PSScriptRoot | Join-Path -ChildPath "config.json") | ConvertFrom-Json
-
-$taskPath = ("\{0}\" -f $config.taskPath) -replace "^\\+", "\" -replace "\\+$", "\"
+$taskPath = $config.taskPath
 
 $appDir = $env:APPDATA | Join-Path -ChildPath $($PSScriptRoot | Split-Path -Leaf)
 if (-not (Test-Path $appDir -PathType Container)) {
@@ -10,12 +9,10 @@ $src = $PSScriptRoot | Join-Path -ChildPath "set-keyrate.ps1" | Copy-Item -Desti
 
 $delay = $config.delay
 $rate = $config.rate
-$command = "-NoProfile -ExecutionPolicy Bypass -File `"$src`" $delay $rate"
+$commandArg = "-NoProfile -ExecutionPolicy Bypass -File `"$src`" $delay $rate"
 
-Invoke-Expression -Command "powershell.exe $command"
-
-$action = New-ScheduledTaskAction -Execute powershell.exe -Argument $command
-$settings = New-ScheduledTaskSettingsSet -Hidden -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
+$action = New-ScheduledTaskAction -Execute powershell.exe -Argument $commandArg
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 
 $startupTaskName = "startup"
 $startupTrigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
@@ -27,3 +24,6 @@ Register-ScheduledTask -TaskName $startupTaskName `
     -Description "Set keyrate." `
     -Settings $settings `
     -Force
+
+# initial run
+Get-ScheduledTask -TaskPath $taskPath | Start-ScheduledTask

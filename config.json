@@ -1,5 +1,5 @@
 {
-    "taskPath": "KeyrateSetter",
-    "delay": 200,
-    "rate": 16
+  "taskPath": "\\KeyrateSetter\\",
+  "delay": 200,
+  "rate": 12
 }
