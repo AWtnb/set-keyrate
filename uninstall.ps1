@@ -1,3 +1,6 @@
+# disable by running set-keyrate.ps1 without args.
+. ($PSScriptRoot | Join-Path -ChildPath "set-keyrate.ps1")
+
 $config = Get-Content -Path $($PSScriptRoot | Join-Path -ChildPath "config.json") | ConvertFrom-Json
 $taskPath =$config.taskPath
 
