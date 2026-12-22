@@ -1,6 +1,3 @@
-# disable by running set-keyrate.ps1 without args.
-. ($PSScriptRoot | Join-Path -ChildPath "set-keyrate.ps1")
-
 $config = Get-Content -Path $($PSScriptRoot | Join-Path -ChildPath "config.json") | ConvertFrom-Json
 $taskPath =$config.taskPath
 
@@ -8,6 +5,7 @@ Get-ScheduledTask -TaskPath $taskPath | Unregister-ScheduledTask -Confirm:$false
 
 $appDirPath = $env:APPDATA | Join-Path -ChildPath $($PSScriptRoot | Split-Path -Leaf)
 
+# disable by running set-keyrate.ps1 without args.
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File $(Get-ChildItem -Path $appDirPath -Filter "*.ps1" | Select-Object -First 1).FullName
 
 Get-Item -Path $appDirPath -ErrorAction SilentlyContinue | Remove-Item -Recurse -ErrorAction SilentlyContinue
